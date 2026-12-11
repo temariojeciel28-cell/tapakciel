@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#012B1D">
+<title>Login or Sign up – Tapakciel</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<a class="back" href="index.html">← Back to shop</a>
+<main class="stage">
+  <section class="auth" id="auth" aria-label="Login and sign up">
+
+    <div class="pane pane--in" id="paneIn">
+      <h1>Sign in</h1>
+      <form id="fIn" novalidate>
+        <label class="fld"><span>Email address</span><input id="inEmail" type="email" autocomplete="email"></label>
+        <label class="fld"><span>Password</span><input id="inPass" type="password" autocomplete="current-password"><button type="button" class="eye" data-t="inPass">Show</button></label>
+        <label class="keep"><input type="checkbox" id="keep" checked> Keep me signed in</label>
+        <p class="msg" id="mIn" role="alert"></p>
+        <button class="cta" type="submit">Sign in</button>
+        <p class="sw">New to Tapakciel? <button type="button" class="lnk" data-mode="up">Create account</button></p>
+      </form>
+    </div>
+
+    <div class="pane pane--up" id="paneUp">
+      <h1>Create account</h1>
+      <form id="fUp" novalidate>
+        <label class="fld"><span>Full name</span><input id="upName" type="text" autocomplete="name"></label>
+        <label class="fld"><span>Email address</span><input id="upEmail" type="email" autocomplete="email"></label>
+        <label class="fld"><span>Password</span><input id="upPass" type="password" autocomplete="new-password"><button type="button" class="eye" data-t="upPass">Show</button></label>
+        <p class="hint">Use at least 6 characters.</p>
+        <p class="msg" id="mUp" role="alert"></p>
+        <button class="cta" type="submit">Create account</button>
+        <p class="sw">Already have an account? <button type="button" class="lnk" data-mode="in">Sign in</button></p>
+      </form>
+    </div>
+
+    <div class="band" id="band">
+      <div class="bt bt--in"><small>TAPAKCIEL</small><h2>Welcome <em>back.</em></h2><p>Your cart and saved items are right where you left them.</p></div>
+      <div class="bt bt--up"><small>TAPAKCIEL</small><h2>Start your <em>first order.</em></h2><p>One account to keep your cart, wishlist and checkout details.</p></div>
+    </div>
+
+  </section>
+</main>
+<script src="login.js"></script>
+</body>
+</html>

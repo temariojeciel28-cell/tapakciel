@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#012B1D">
+<title>My Account – Tapakciel</title>
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html">TAPAKCIEL</a>
+    <nav><a href="index.html">← Back to shop</a><button class="ghost" id="logout">Log out</button></nav>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <aside class="side">
+    <div class="me"><div class="av" id="avSide"></div><div><b id="sNick"></b><small id="sMail"></small></div></div>
+    <nav class="menu" aria-label="Account menu">
+      <button class="on" data-tab="profile">My Profile</button>
+      <button data-tab="purchases">My Purchases <span class="nb" id="pBadge" hidden>0</span></button>
+      <button data-tab="notifications">Notifications <span class="nb" id="nBadge" hidden>0</span></button>
+      <button data-tab="chat">Chat <span class="nb" id="cBadge" hidden>0</span></button>
+    </nav>
+  </aside>
+
+  <!-- My Profile -->
+  <section class="panel" id="tab-profile">
+    <h1>My Profile</h1>
+    <p class="sub">Manage your account information</p>
+    <form id="form" class="form" novalidate>
+      <div class="fields">
+        <div class="f"><label for="nick">Nickname</label><input id="nick" maxlength="20" autocomplete="nickname"></div>
+        <div class="f"><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+        <div class="f"><label for="email">Email</label><input id="email" readonly></div>
+        <div class="f"><label for="phone">Phone number</label><input id="phone" inputmode="tel" placeholder="09XX XXX XXXX" autocomplete="tel"></div>
+        <div class="f"><label>Gender</label>
+          <div class="radios"><label><input type="radio" name="g" value="Male"> Male</label><label><input type="radio" name="g" value="Female"> Female</label><label><input type="radio" name="g" value="Other"> Other</label></div></div>
+        <div class="f"><label for="dob">Date of birth</label><input id="dob" type="date"></div>
+        <div class="f top-a"><label for="addr">Default address</label><textarea id="addr" rows="3" maxlength="200" placeholder="Street, Barangay, City, Province"></textarea></div>
+        <p class="msg" id="msg" role="alert"></p>
+        <button class="save" type="submit">Save</button>
+      </div>
+      <div class="photo">
+        <div class="av big" id="avBig"></div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button type="button" class="line" id="pick">Select image</button>
+        <button type="button" class="lnk" id="rmPhoto">Remove photo</button>
+        <p class="hint">JPG, PNG or WEBP, up to 5 MB. Press Save to keep your new photo.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- My Purchases -->
+  <section class="panel" id="tab-purchases" hidden>
+    <div class="ph"><h1>My Purchases</h1><button class="vh" data-pt="all">View purchase history ›</button></div>
+    <p class="sub">Track your orders from payment to delivery</p>
+    <div class="steps" id="steps"></div>
+    <div class="ptabs" id="ptabs" role="tablist"></div>
+    <div id="orders"></div>
+  </section>
+
+  <!-- Notifications -->
+  <section class="panel" id="tab-notifications" hidden>
+    <div class="ph"><h1>Notifications</h1><button class="vh" id="markAll">Mark all as read</button></div>
+    <p class="sub">Order updates, payments and offers</p>
+    <div id="nlist"></div>
+  </section>
+
+  <!-- Chat with the shop and the assigned rider -->
+  <section class="panel" id="tab-chat" hidden>
+    <div class="ph"><h1>Chat</h1></div>
+    <p class="sub">Messages from the shop and your rider. Replies to you are automatic in this demo.</p>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <div class="quick" id="quick"><button type="button">Where is my order?</button><button type="button">How do I pay?</button><button type="button">Can I cancel my order?</button><button type="button">What is your return policy?</button></div>
+    <form class="send" id="send"><input id="msgIn" maxlength="300" placeholder="Type a message" autocomplete="off" aria-label="Message"><button class="save2" type="submit">Send</button></form>
+  </section>
+</main>
+
+<div class="overlay" id="ov"></div>
+<div class="modal" id="rateM" role="dialog" aria-label="Rate your order">
+  <h2>Rate your order</h2><p class="sub2" id="rateNo"></p>
+  <div class="stars" id="stars"><button type="button" data-s="1" aria-label="1 star">★</button><button type="button" data-s="2" aria-label="2 stars">★</button><button type="button" data-s="3" aria-label="3 stars">★</button><button type="button" data-s="4" aria-label="4 stars">★</button><button type="button" data-s="5" aria-label="5 stars">★</button></div>
+  <textarea id="rateText" rows="4" maxlength="300" placeholder="Share your experience (optional)"></textarea>
+  <p class="msg2" id="rateErr" role="alert"></p>
+  <div class="prow"><button type="button" class="line" id="rateX">Cancel</button><button type="button" class="save2" id="rateGo">Submit review</button></div>
+</div>
+<div class="modal" id="logoutM" role="dialog" aria-modal="true" aria-label="Log out">
+  <h2>Log out?</h2><p class="sub2">You will need to sign in again to see your profile, purchases and messages.</p>
+  <div class="prow"><button type="button" class="line" id="logoutX">Stay signed in</button><button type="button" class="save2" id="logoutGo">Log out</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="profile.js"></script>
+</body>
+</html>
